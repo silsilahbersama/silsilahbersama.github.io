@@ -1,6 +1,6 @@
 /* sw.js – aplikasi tetap terbuka tanpa internet. Hanya kerangka aplikasi yang disimpan di sini;
    isi silsilah ada di IndexedDB setelah masuk, dan panggilan ke server tidak pernah disimpan. */
-const C = 'silsilah-3.2-25f923a8', A = ['./', 'index.html', 'config.js', 'font.woff2', 'manifest.webmanifest', 'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'lencana.png'];
+const C = 'silsilah-3.3-6fd39c7c', A = ['./', 'index.html', 'config.js', 'font.woff2', 'manifest.webmanifest', 'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'lencana.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => Promise.all(A.map(u => fetch(u, { cache: 'reload' }).then(r => { if (!r.ok) throw new Error(u); return c.put(u, r); })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('silsilah-') && x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 /* Foto dari menu Bagikan Android: disimpan dulu di perangkat (kv 'bagi'), lalu aplikasi dibuka dan mengambilnya. Tidak ada yang dikirim ke luar di sini. */
@@ -34,6 +34,8 @@ async function datangPohon(simpanan, P, A, wajib, sebutPohon) {
   try { const l = await self.registration.pushManager.getSubscription(), c = new AbortController(), t = setTimeout(() => c.abort(), 12000); const api = A ? A.api : n.api; if (api && isi.tanda && l) { const r = await fetch(api, { method: 'POST', body: JSON.stringify({ ...(P ? { pohon: P.no, sesi: A.sesi } : { tanda: isi.tanda }), a: 'kabar', alamat: l.endpoint }), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, signal: c.signal }).then(x => x.json()); if (r.ok) h = r; else if (P && (r.kode === 'sesi' || r.kode === 'masuk')) { clearTimeout(t); return 0; } } clearTimeout(t); } catch (x) { console.warn('Silsilah:', x && x.message || x); }
   const hari = new Date().toDateString(), J = h ? h.jenis : [], tampil = (judul, teks, tag, buka, tombol) => (banyak++, self.registration.showNotification(judul, { body: teks + (sebutPohon ? ' (' + P.judul + ')' : ''), tag: P ? P.no + tag : tag, renotify: true, icon: 'icon-192.png', badge: 'lencana.png', lang: 'id', data: { buka: P ? '#' + P.no + '/' + buka.slice(1) : buka }, ...(tombol ? { actions: [{ action: 'ucapan', title: tombol }] } : {}) })); let ada = false;
   const U = h && J.includes('ultah') ? h.ultah : !J.length && await baca('ultahTampil') !== hari ? hariUltah(isi.S, n.zona) : [];
+  const W = h && J.includes('ultah') && h.haul || [];
+  if (W.length) { ada = true; const nm = x => (n.sapa || {})[x.id] || x.nama; if (W.length === 1) await tampil(nm(W[0]) + ': ' + W[0].acara, 'Hari ini. Ketuk untuk melihat pengingat.', 'haul', '#pengingat'); else await tampil(W.length + ' peringatan wafat hari ini', W.map(nm).join(', '), 'haul', '#pengingat'); }
   if (U.length) {
     ada = true; await kv('readwrite', s => s.put(hari, 'ultahTampil')).catch(() => null); const nm = x => (n.sapa || {})[x.id] || x.nama, L = U.filter(x => x.id !== n.saya);
     if (L.length < U.length) await tampil('Selamat ulang tahun!', 'Hari ini hari Anda. Keluarga besar ikut senang.', 'saya', '#pengingat');
