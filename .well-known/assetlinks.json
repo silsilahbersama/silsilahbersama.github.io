@@ -1,1 +1,17 @@
-[]
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "id.silsilahbersama.app",
+      "sha256_cert_fingerprints": [
+        "DC:E9:4C:A5:D0:0F:F3:D4:36:09:5B:96:23:53:47:10:61:69:F9:3C:17:D2:EB:9D:7F:63:FA:8C:48:BD:82:23",
+        "3B:D2:02:0E:DE:5A:6C:07:6A:C9:92:6C:AC:56:A7:66:F1:21:45:82:0B:87:DB:8A:89:D4:46:50:2E:82:40:43",
+        "AC:BD:31:5E:B2:5C:28:36:6B:56:57:CF:F8:89:1B:F2:DE:34:54:55:4B:43:40:1C:E3:A4:1E:D3:99:60:D3:14",
+        "4D:A4:60:CB:25:3B:EB:C6:ED:25:A9:4C:80:77:09:D0:59:BB:DD:97:EB:AC:5B:BC:B4:AA:E9:0C:6C:16:D5:8C"
+      ]
+    }
+  }
+]
