@@ -1,6 +1,6 @@
 /* sw.js – aplikasi tetap terbuka tanpa internet. Hanya kerangka aplikasi yang disimpan di sini;
    isi silsilah ada di IndexedDB setelah masuk, dan panggilan ke server tidak pernah disimpan. */
-const C = 'silsilah-4.5-9b56ddf0', A = ['./', 'index.html', 'tambahan.js', 'config.js', 'font.woff2', 'manifest.webmanifest', 'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'lencana.png'];
+const C = 'silsilah-4.6-1172a630', A = ['./', 'index.html', 'tambahan.js', 'config.js', 'font.woff2', 'manifest.webmanifest', 'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'lencana.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => Promise.all(A.map(u => fetch(u, { cache: 'reload' }).then(r => { if (!r.ok) throw new Error(u); return c.put(u, r); })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('silsilah-') && x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 /* Foto dari menu Bagikan Android: disimpan dulu di perangkat (kv 'bagi'), lalu aplikasi dibuka dan mengambilnya. Tidak ada yang dikirim ke luar di sini. */
@@ -48,6 +48,7 @@ async function datangPohon(simpanan, P, A, wajib, sebutPohon) {
   if (J.includes('putus')) { ada = true; await tampil('Isian Anda sudah diperiksa', 'Ketuk untuk melihat hasilnya.', 'putus', '#usulan'); }
   if (J.includes('cabang')) { ada = true; await tampil('Cabang keluarga terbuka untuk Anda', 'Ketuk untuk melihatnya di pohon.', 'cabang', '#pohon'); }
   if (J.includes('jawab')) { ada = true; await tampil('Permintaan Anda sudah dijawab', 'Ketuk untuk membuka silsilah.', 'jawab', '#pohon'); }
+  if (J.includes('cari')) { ada = true; await tampil('Kabar dari Cari keluarga', 'Ada permintaan atau jawaban baru. Ketuk untuk membukanya.', 'cari', '#setelan'); }
   if (J.includes('contoh')) { ada = true; await tampil('Notifikasi sudah menyala', 'Nanti di sini muncul nama yang berulang tahun.', 'contoh', '#pengingat'); }
   if (!ada && wajib) await tampil('Silsilah Keluarga', 'Ada kabar baru. Ketuk untuk membukanya.', 'kabar', '#pengingat'); return banyak;
 }
