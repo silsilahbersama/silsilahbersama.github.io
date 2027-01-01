@@ -37,12 +37,13 @@ body{margin:0;font:16px/1.6 system-ui,sans-serif;background:#fff;color:#12231d}m
 <ul>
 <li><b>Pemilik silsilah</b> melihat dan mengelola seluruh isi silsilahnya.</li>
 <li><b>Kontributor</b> hanya melihat bagian atau garis keturunan yang diizinkan pemilik. Kontak pribadi orang yang masih hidup (telepon, email, alamat) dibatasi sesuai aturan privasi silsilah.</li>
+<li><b>Penyatuan dua silsilah:</b> data hanya berpindah ke silsilah lain bila pemilik silsilah asal membuat kode penyatuan (berlaku 24 jam, sekali pakai), dan pemilik silsilah tujuan memasukkannya. Pemilik asal memilih seluruh silsilah atau satu garis keturunan saja. Telepon, email, alamat, dan rekaman yang dibatasi tidak ikut, kecuali ia mencentangnya. Nama Kontributor silsilah asal terlihat oleh pemilik tujuan, tetapi akses mereka tidak ikut berpindah. Penyatuan dapat dibatalkan pemilik tujuan selama 30 hari; catatan untuk membatalkannya dihapus sesudah itu.</li>
 <li><b>Tamu tautan ucapan atau minta data (tanpa akun)</b> hanya melihat halaman terbatas yang dibagikan pemilik. Apabila fitur membuka nama kerabat dengan menebak aktif, nama hanya terbuka setelah tebakan benar dalam batas tebakan. Tamu tidak diminta membuat akun atau memberi email; sistem hanya mencatat waktu pembukaan tautan dan isian yang dikirim secara sukarela.</li>
 <li><b>Akses administratif</b> terhadap data dibatasi secara ketat dan hanya dilakukan untuk penanganan gangguan teknis, pelaksanaan permintaan pengguna, atau pemenuhan kewajiban hukum.</li>
 </ul>
 
 <h2>4. Tempat penyimpanan dan transfer lintas negara</h2>
-<p>Seluruh data silsilah, foto, dan salinan cadangan harian disimpan 100% di infrastruktur cloud <b>Google LLC</b> (Google Drive, Google Sheets, dan Google Apps Script) milik pengelola aplikasi ini. Halaman aplikasi disajikan melalui <b>GitHub, Inc.</b> (GitHub Pages) dan notifikasi dikirim melalui layanan push browser. Tidak ada salinan cadangan yang disimpan di komputer pribadi pengelola.</p>
+<p>Seluruh data silsilah, foto, dan salinan cadangan harian disimpan 100% di infrastruktur cloud <b>Google LLC</b> (Google Drive, Google Sheets, dan Google Apps Script) milik pengelola aplikasi ini. Setiap malam satu salinan yang <b>terkunci sandi</b> disimpan juga di akun Google Drive kedua milik pengelola, khusus untuk memulihkan data bila akun server bermasalah; hanya tujuh salinan malam terakhir yang disimpan, dan yang lebih lama dihapus tetap. Halaman aplikasi disajikan melalui <b>GitHub, Inc.</b> (GitHub Pages) dan notifikasi dikirim melalui layanan push browser. Tidak ada salinan cadangan yang disimpan di komputer pribadi pengelola.</p>
 <p>Saat Anda membuka peta pada menu <b>Daftar &gt; Sebaran</b>, browser mengunduh ubin peta dasar dari <b>OpenStreetMap</b> (<code>tile.openstreetmap.org</code>). Hanya koordinat tampilan peta yang diminta browser; nama anggota keluarga dan data pribadi Anda tidak pernah dikirim ke penyedia peta.</p>
 <p>Server penyedia infrastruktur tersebut dapat berlokasi di Amerika Serikat atau wilayah lain di luar Republik Indonesia. Transfer data lintas negara dilakukan sesuai Pasal 56 UU PDP berdasarkan mekanisme pelindungan data penyedia layanan serta <b>persetujuan eksplisit Anda</b> saat menyetujui Kebijakan Privasi ini.</p>
 
@@ -56,7 +57,7 @@ body{margin:0;font:16px/1.6 system-ui,sans-serif;background:#fff;color:#12231d}m
 <li><b>Penghapusan pada sistem aktif (hari ke-14):</b> selama 14 hari masa tenggang, data berada dalam status tertutup dan masih dapat dibatalkan. Pada hari ke-14, data silsilah, akun, foto, dan catatan aktivitas terkait dihapus permanen dari sistem aktif.</li>
 <li><b>Penghapusan cadangan harian Google Drive (maksimal 30 hari berikutnya):</b> salinan cadangan harian di Google Drive otomatis terhapus setelah 30 hari. Selama masa retensi, cadangan tidak dapat diakses pengguna dan tidak menghidupkan kembali akun atau silsilah yang telah dihapus pemilik apabila terjadi pemulihan darurat sistem.</li>
 <li><b>Catatan aktivitas:</b> disimpan paling lama 12 bulan selama silsilah aktif, dan <b>ikut dihapus</b> saat silsilah atau akun dihapus.</li>
-<li><b>Pemusnahan permanen total:</b> paling lama <b>44 hari</b> sejak permintaan penghapusan (14 hari tenggang ditambah maksimal 30 hari cadangan harian), seluruh salinan data telah musnah permanen.</li>
+<li><b>Pemusnahan permanen total:</b> paling lama <b>44 hari</b> sejak permintaan penghapusan (14 hari tenggang ditambah maksimal 30 hari cadangan harian), seluruh salinan data telah musnah permanen. Salinan malam di akun kedua sudah tergantikan dan terhapus tetap sebelum batas itu, yaitu sesudah tujuh salinan berikutnya.</li>
 </ol>
 
 <h2>7. Hak subjek data pribadi (termasuk tanpa akun)</h2>
